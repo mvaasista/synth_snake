@@ -10,25 +10,31 @@ const songs = [
 export default function MusicPlayer() {
   const [currentSongIndex, setCurrentSongIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isFading, setIsFading] = useState(false);
 
   const togglePlay = () => setIsPlaying(!isPlaying);
   
-  const skipSong = () => {
-    setCurrentSongIndex((prev) => (prev + 1) % songs.length);
-    setIsPlaying(true);
+  const handleNavigation = (direction: 'next' | 'prev') => {
+    setIsFading(true);
+    setTimeout(() => {
+      setCurrentSongIndex((prev) => {
+        const next = direction === 'next' ? prev + 1 : prev - 1;
+        return (next + songs.length) % songs.length;
+      });
+      setIsPlaying(true);
+      setIsFading(false);
+    }, 300);
   };
   
-  const prevSong = () => {
-    setCurrentSongIndex((prev) => (prev - 1 + songs.length) % songs.length);
-    setIsPlaying(true);
-  };
+  const skipSong = () => handleNavigation('next');
+  const prevSong = () => handleNavigation('prev');
 
   const currentSong = songs[currentSongIndex];
 
   return (
     <div className="border border-cyan-accent/30 bg-header-bg p-6 rounded-lg w-80 shadow-[0_0_20px_rgba(6,182,212,0.1)]">
-      <h2 className="text-cyan-accent font-bold text-lg mb-1 tracking-widest uppercase italic">{currentSong.title}</h2>
-      <p className="text-gray-500 text-xs mb-6 uppercase">{currentSong.artist}</p>
+      <h2 className={`text-cyan-accent font-bold text-lg mb-1 tracking-widest uppercase italic transition-opacity duration-300 ${isFading ? 'opacity-0' : 'opacity-100'}`}>{currentSong.title}</h2>
+      <p className={`text-gray-500 text-xs mb-6 uppercase transition-opacity duration-300 ${isFading ? 'opacity-0' : 'opacity-100'}`}>{currentSong.artist}</p>
       
       <div className="flex items-center justify-between text-cyan-accent">
         <button onClick={prevSong} className="p-3 bg-black rounded-full border border-cyan-accent/30 hover:border-cyan-accent transition-colors">

@@ -17,21 +17,6 @@ export default function App() {
     <div className="min-h-screen bg-bg-dark text-white font-sans flex flex-col noise-effect">
       <div className="absolute inset-0 pointer-events-none opacity-20" style={{ backgroundImage: 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06))', backgroundSize: '100% 2px, 3px 100%' }}></div>
 
-      {/* Skyline */}
-      <div className="absolute bottom-0 left-0 right-0 h-80 flex items-end justify-between px-2 pointer-events-none opacity-60">
-          {Array.from({length: 15}).map((_, i) => (
-             <div key={i} 
-                  className="bg-[#050508] border-t border-cyan-accent/20 pulse-effect relative" 
-                  style={{ 
-                      width: `${40 + Math.random() * 30}px`, 
-                      height: `${80 + Math.random() * 120 * (0.8 + audioIntensity * 0.4)}px`,
-                      opacity: 0.5 + audioIntensity * 0.5
-                  }}>
-                  <div className="absolute inset-0 bg-cyan-accent/5 animate-pulse"></div>
-                  <div className="absolute top-2 left-1/2 w-1 h-3 bg-cyan-accent opacity-80 shadow-[0_0_5px_cyan]"></div>
-             </div>
-          ))}
-      </div>
       
       {/* Rain Effect */}
       <div className="absolute inset-0 pointer-events-none opacity-10 bg-[url('https://www.transparenttextures.com/patterns/rain.png')]"></div>

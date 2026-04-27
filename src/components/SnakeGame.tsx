@@ -51,11 +51,7 @@ export default function SnakeGame({ onScoreChange, audioIntensity }: { onScoreCh
       newSnake.unshift(head);
 
       if (head.x === food.x && head.y === food.y) {
-        setScore(s => {
-            const newScore = s + 10;
-            onScoreChange(newScore);
-            return newScore;
-        });
+        setScore(s => s + 10);
         setFood({
           x: Math.floor(Math.random() * GRID_SIZE),
           y: Math.floor(Math.random() * GRID_SIZE),
@@ -66,7 +62,11 @@ export default function SnakeGame({ onScoreChange, audioIntensity }: { onScoreCh
 
       return newSnake;
     });
-  }, [direction, food, gameOver, isPaused, onScoreChange]);
+  }, [direction, food, gameOver, isPaused]); // Removed onScoreChange
+
+  useEffect(() => {
+    onScoreChange(score);
+  }, [score, onScoreChange]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -103,17 +103,13 @@ export default function SnakeGame({ onScoreChange, audioIntensity }: { onScoreCh
         <div className="absolute inset-0 flex items-center justify-center bg-black/50 z-10 text-cyan-accent text-2xl font-mono">PAUSED</div>
       )}
       
-      {/* 3D Container Wrapper */}
-      <div className="perspective-1000" style={{ perspective: '1000px' }}>
-          <div 
+      <div 
             className="grid gap-0.5 bg-[#0a0a0c] relative mx-auto" 
             style={{ 
                 display: 'grid', 
                 gridTemplateColumns: `repeat(${GRID_SIZE}, minmax(0, 1fr))`,
-                width: `${480 + audioIntensity * 5}px`,
-                height: `${480 + audioIntensity * 5}px`,
-                transform: `rotateX(45deg) scale(${1 + audioIntensity * 0.01})`,
-                boxShadow: `0 20px 50px rgba(0,0,0,0.5), 0 0 ${20 + audioIntensity * 10}px rgba(6,182,212,0.2)`
+                width: '400px',
+                height: '400px',
             }}
           >
             {Array.from({ length: GRID_SIZE * GRID_SIZE }).map((_, i) => {
@@ -124,19 +120,15 @@ export default function SnakeGame({ onScoreChange, audioIntensity }: { onScoreCh
               return (
                 <div
                   key={i}
-                  className={`w-[20px] h-[20px] transition-all duration-100 ${
-                    isSnake ? 'bg-cyan-accent shadow-[0_0_15px_#22d3ee] scale-110' : 
+                  className={`w-5 h-5 ${
+                    isSnake ? 'bg-cyan-accent shadow-[0_0_15px_#22d3ee]' : 
                     isFood ? 'bg-pink-accent rounded-full animate-pulse shadow-[0_0_20px_#ec4899]' : 'bg-transparent border border-white/5'
                   }`}
-                  style={{
-                      opacity: 0.8 + audioIntensity * 0.2
-                  }}
                 />
               );
             })}
-            <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'linear-gradient(#ffffff05 1px, transparent 1px), linear-gradient(90deg, #ffffff05 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
+            <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'linear-gradient(#ffffff05 1px, transparent 1px), linear-gradient(90deg, #ffffff05 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
           </div>
-      </div>
     </div>
   );
 }
