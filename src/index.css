@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #050507;
+  --color-header-bg: #0a0a0f;
+  --color-sidebar-bg: #08080b;
+  --color-cyan-accent: #06b6d4;
+  --color-pink-accent: #ec4899;
+  --color-glitch-1: #ff00ff;
+  --color-glitch-2: #00ffff;
+}
+
+@keyframes glitch {
+  0% { transform: translate(2px, 2px); }
+  25% { transform: translate(-2px, -2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0); }
+}
+
+.glitch-flash {
+  animation: glitch 0.1s infinite;
+}
+
+.noise-effect::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJ6M2JjY3ZqM3J6M2JjY3ZqM3J6M2JjY3ZqM3J6M2JjY3ZqJmVwPXYxX2ludGVybmFsX2dmX2JpZl9ieV9pZCZjdD1n/l41lTjJp90z3R5I9y/giphy.gif");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+.animate-progress {
+  animation: progress 5s linear infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes pulse-light {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.shake-effect {
+    animation: shake 0.2s infinite;
+}
+
+.pulse-effect {
+    animation: pulse-light 2s infinite;
+}
